@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#11111a">
+  <meta name="description" content="Editor de vídeo web inspirado en el flujo de trabajo de Concat.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>Concat Web</title>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">C</span><div><b>Concat Web</b><small>Editor PWA experimental</small></div></div>
+  <div class="top-actions">
+    <span id="saveStatus" class="status">Proyecto local</span>
+    <button id="installBtn" class="button primary" hidden>Instalar</button>
+  </div>
+</header>
+
+<main class="app">
+  <aside class="sidebar">
+    <h2>Medios</h2>
+    <label class="button primary import">
+      <input id="mediaInput" type="file" accept="video/*,audio/*,image/*" multiple>
+      <span>＋ Importar archivos</span>
+    </label>
+    <p class="hint">Los archivos se mantienen en esta sesión del navegador. No se suben a ningún servidor.</p>
+    <div id="mediaList" class="media-list"><div class="empty">Todavía no hay archivos.</div></div>
+    <hr>
+    <h2>Herramientas</h2>
+    <button id="addTextBtn" class="button tool">＋ Añadir texto</button>
+    <button id="addAudioBtn" class="button tool">＋ Añadir pista de audio</button>
+    <button id="deleteBtn" class="button tool danger">Eliminar elemento seleccionado</button>
+    <div class="hint small">Prototipo: herramientas básicas. Los efectos avanzados, keyframes y exportación final todavía no están implementados.</div>
+  </aside>
+
+  <section class="workspace">
+    <section class="preview-panel">
+      <div class="panel-heading"><span>Vista previa</span><span id="previewType" class="muted">Sin selección</span></div>
+      <div class="preview-stage" id="previewStage">
+        <div class="preview-placeholder"><div class="play-symbol">▶</div><span>Importa un vídeo para comenzar</span></div>
+        <video id="videoPreview" playsinline controls hidden></video>
+        <img id="imagePreview" alt="Vista previa" hidden>
+        <div id="textOverlay" class="text-overlay" hidden></div>
+      </div>
+      <div class="transport">
+        <button id="playBtn" class="round" aria-label="Reproducir">▶</button>
+        <span id="timeLabel">00:00.0</span>
+        <input id="seek" type="range" min="0" max="1000" value="0">
+        <span id="durationLabel">00:00.0</span>
+      </div>
+    </section>
+
+    <section class="timeline-panel">
+      <div class="timeline-toolbar">
+        <div><b>Línea de tiempo</b><span class="muted"> · prototipo</span></div>
+        <div class="toolbar-actions">
+          <button id="moveLeftBtn" class="button compact">←</button>
+          <button id="moveRightBtn" class="button compact">→</button>
+          <button id="clearBtn" class="button compact danger">Vaciar</button>
+        </div>
+      </div>
+      <div class="timeline-ruler"><span>00:00</span><span>00:05</span><span>00:10</span><span>00:15</span><span>00:20</span><span>00:25</span></div>
+      <div id="tracks" class="tracks">
+        <div class="track-label">Vídeo / imagen</div><div id="videoTrack" class="track"></div>
+        <div class="track-label">Texto</div><div id="textTrack" class="track"></div>
+        <div class="track-label">Audio</div><div id="audioTrack" class="track"></div>
+      </div>
+      <div class="timeline-foot">Selecciona un clip para previsualizarlo. Usa las flechas para cambiar su orden.</div>
+    </section>
+  </section>
+
+  <aside class="inspector">
+    <h2>Propiedades</h2>
+    <div id="inspectorContent" class="inspector-content"><div class="empty">Selecciona un elemento de la línea de tiempo.</div></div>
+  </aside>
+</main>
+<footer>Concat Web es una adaptación experimental independiente; no es una versión oficial ni una conversión completa del motor original de Concat.</footer>
+<script src="app.js"></script>
+</body>
+</html>

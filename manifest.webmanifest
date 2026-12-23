@@ -1,0 +1,19 @@
+{
+  "name": "Concat Web",
+  "short_name": "Concat",
+  "description": "Editor de vídeo web experimental inspirado en Concat.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#101018",
+  "theme_color": "#11111a",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
